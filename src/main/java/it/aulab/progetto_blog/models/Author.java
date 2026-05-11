@@ -3,6 +3,8 @@ package it.aulab.progetto_blog.models;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -13,6 +15,8 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "authors")
+// @JsonIgnoreProperties({ "id" })
+
 public class Author {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,6 +29,7 @@ public class Author {
     private String email;
 
     @OneToMany(mappedBy = "author")
+    @JsonIgnoreProperties({ "author" })
     private List<Post> posts = new ArrayList<Post>();
 
     // costruttore
