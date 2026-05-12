@@ -11,9 +11,9 @@ import it.aulab.progetto_blog.models.Post;
 import it.aulab.progetto_blog.repositories.PostRepository;
 
 @RestController
-@RequestMapping("/posts")
+@RequestMapping("/api/posts")
 
-public class PostController {
+public class PostRestController {
 
     @Autowired
     PostRepository postRepository;
